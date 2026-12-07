@@ -24,11 +24,54 @@ document.addEventListener("click", (e) => {
 
         }
         contextMenu.style.visibility = "hidden"
-    } else if (stylingBar.contains(eTarget)) {
-        switch(eTarget.innerText) {
-
-        }
     }
+
+    if(stylingBar.contains(eTarget) && eTarget.classList.contains("bar-item") && rangeSelectionTracker()) {
+        const selected = []
+        for(let i = 0; i < selectionList.length; i += 2) {
+            const start = selectionList[i]
+            if(start >= 0) {
+                selected.push(...charList.slice(start, start + selectionList[i+1]).map(id => document.getElementById(id)))
+            }
+        }
+
+        if(!selected.length)
+            return
+
+        switch(eTarget.innerText) {
+            case "Size +":
+            case "Size -": {
+                const step = eTarget.innerText == "Size +" ? 2 : -2
+                for(const letter of selected)
+                    letter.style.fontSize = Math.max(2, parseFloat(getComputedStyle(letter).fontSize) + step) + "px"
+                break
+            }
+            case "Bold":
+                changestyle("fontWeight", selected.every(letter => letter.style.fontWeight == "bold") ? "" : "bold")
+                break
+            case "Italic":
+                changestyle("fontStyle", selected.every(letter => letter.style.fontStyle == "italic") ? "" : "italic")
+                break
+            case "Underline":
+                changestyle("textDecoration", selected.every(letter => letter.style.textDecoration == "underline") ? "" : "underline")
+                break
+            case "Blur +":
+            case "Blur -": {
+                const step = eTarget.innerText == "Blur +" ? 1 : -1
+                for(const letter of selected) {
+                    const blur = Math.max(0, (parseFloat(letter.style.filter.slice(5)) || 0) + step)
+                    letter.style.filter = blur ? `blur(${blur}px)` : ""
+                }
+                break
+            }
+        }
+        instantBlink()
+    }
+})
+
+stylingBar.addEventListener("mousedown", (e) => {
+    if(e.target.classList.contains("bar-item"))
+        e.preventDefault()
 })
 
 function spawnContextMenu(x, y) {
