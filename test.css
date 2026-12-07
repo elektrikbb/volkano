@@ -1,0 +1,86 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace
+}
+
+body {
+ background-color: #dfe8f1;
+}
+
+#styling-bar {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 10px;
+}
+
+.parent-bar {
+    background-color: rgba(102, 51, 153, 0.233);
+    padding: 10px 10px;
+    margin: 1%;
+    display:flex;
+    flex-direction: row;
+    flex-grow: 1;
+    outline: inset;
+}
+
+.bar-item {
+    user-select: none;
+    border: outset;
+    text-align: center;
+    background-color: gainsboro;
+    padding: 5px 20px; 
+    flex-grow: 1;
+}
+
+.bar-item:hover {
+    border: inset;
+    background-color: gray;
+    cursor: pointer;
+}
+
+#context-menu {
+    background-color: #ffffff;
+    box-shadow: 0 0 20px rgba(37, 40, 42, 0.22);
+    border-style: dashed;
+    color: #1f194c;
+    width: 280px;
+    padding: 12px 10px;
+    font-size: 20px;
+    position: fixed;
+    z-index: 200;
+    visibility: hidden;
+}
+
+.item {
+    background-color: gainsboro;
+    padding: 5px 20px; 
+}
+
+.item:hover {
+    background-color: gray;
+    cursor: pointer;
+}
+
+mark {
+    background-color: transparent;
+    font-family: 'Courier New', monospace;
+    font-size: 30px;
+}
+
+pre {
+    position: relative;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+#blinking-cursor {
+    user-select: none;
+    display: inline-block;
+    position: absolute;
+    z-index:100;
+    text-indent: -1000000%;
+    background-color: rgba(255, 0, 0, 0.301);
+}
